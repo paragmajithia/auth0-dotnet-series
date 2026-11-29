@@ -72,7 +72,7 @@ auth0-dotnet-series/
 ## A9. Episodes
 | Ep | Topic | Must cover | Status |
 |---|---|---|---|
-| 1 | AuthN vs AuthZ, OIDC, JWT, Auth0 + .NET basics | Login, JWT-protected API, permissions, policy-based authz | In progress: Stages 1-5 done (local Docker Compose, no Cloud Run), Stages 6-7 drafted (blog post draft in parag-tech-blogs, video script in docs/ep1/video-script.md), record video and set VIDEO_ID, then Stage 8 handoff |
+| 1 | AuthN vs AuthZ, OIDC, JWT, Auth0 + .NET basics | Login, JWT-protected API, permissions, policy-based authz | Done: all 8 stages (local Docker Compose, no Cloud Run). Video: https://youtu.be/Bzs8Bm1e1IM |
 | 2 | Multi-tenant with Auth0 Organizations | Per-tenant login, org claim in token, tenant isolation in API | Not started |
 | 3 | Fine-grained authz with OpenFGA | Relationship model, check API, RBAC vs ReBAC | Not started |
 | 4 | Secure a C# MCP server with Auth0 | OAuth 2.1 for MCP, discovery, client registration, scopes, MCP Inspector | Not started |
@@ -95,6 +95,16 @@ The stage number equals the prompt number in prompts.md (B1 to B8).
 
 ## A10. Handoff log (append after each episode)
 - Ep 1:
+  1. Built: DocShare.Web (Auth0 login, HTTPS 7001) and DocShare.Api (JWT bearer, HTTPS 7002) on .NET 10 LTS, in DocShare.slnx.
+  2. Auth0: API https://docshare-api with RBAC and permissions in the access token; roles viewer, editor, owner.
+  3. Users: alice@acme.test (owner), vibha@acme.test (editor), carol@globex.test (viewer). Only the web app has a client secret.
+  4. Authz: one policy per permission; GET /documents (read), POST /documents (write), POST /documents/{id}/share (share), /health public.
+  5. Data: 4 in-memory documents, each with an Org field (2 Acme, 2 Globex).
+  6. Gap for Ep 2: no tenant isolation, so every user sees all documents. No Auth0 Organizations yet.
+  7. Limits: web app only calls GET /documents and does not show the access token; share is a stub that returns a confirmation.
+  8. Run: dotnet run, or deploy/docker-compose.yml (needs deploy/.env and an exported dev certificate). No automated tests yet.
+  9. Published: blog series folder parag-tech-blogs/src/content/blog/auth0-dotnet/ (episodes set `series`), video https://youtu.be/Bzs8Bm1e1IM.
+  10. For Ep 2 content: keep it crisp, clear intro, simple demo; add its link to the series page; script clips are written for text to speech (docs/ep1/video-script.md).
 - Ep 2:
 - Ep 3:
 - Ep 4:
