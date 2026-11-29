@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, Arial, sans-serif" font-weight="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101c35"/>
+      <stop offset="1" stop-color="#1d3655"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1180" cy="60" r="260" fill="#294568" opacity=".4"/>
+
+  <text x="70" y="130" font-size="68" fill="#79e0d2">Auth0 + .NET</text>
+  <rect x="1020" y="66" width="190" height="86" rx="18" fill="#79e0d2"/>
+  <text x="1115" y="126" font-size="52" fill="#101c35" text-anchor="middle">EP 1</text>
+
+  <text x="70" y="290" font-size="108" fill="#f7fafc">Login, JWT &amp;</text>
+  <text x="70" y="410" font-size="108" fill="#f7fafc">Permissions</text>
+
+  <!-- 401 and 403 side by side: the hook -->
+  <g text-anchor="middle">
+    <rect x="70" y="480" width="420" height="180" rx="28" fill="#fdecc8"/>
+    <text x="280" y="598" font-size="118" fill="#a8680a">401</text>
+    <text x="280" y="643" font-size="34" fill="#a8680a">Who are you?</text>
+
+    <text x="640" y="598" font-size="64" fill="#b8c8dc">vs</text>
+
+    <rect x="790" y="480" width="420" height="180" rx="28" fill="#fce4e1"/>
+    <text x="1000" y="598" font-size="118" fill="#b3473f">403</text>
+    <text x="1000" y="643" font-size="34" fill="#b3473f">Not allowed</text>
+  </g>
+</svg>
